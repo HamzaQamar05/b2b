@@ -7,9 +7,28 @@ export default function Home() {
       <h1>Your business,<br/><em>running itself</em><br/>one tap at a time.</h1>
       <p className="muted" style={{fontSize:20,maxWidth:640,lineHeight:1.6}}>A live QR customer flow demo for waitlists, bookings, reviews, private feedback, menus, and business dashboards.</p>
       <div className="row" style={{justifyContent:'flex-start',marginTop:28}}><a className="btn btn-dark" href={`/b/${slug}`}>Open Customer Page</a><a className="btn btn-ghost" href={`/dashboard/${slug}`}>Open Dashboard</a></div>
-      <div className="pricing">
-        {['Starter $39/mo','Growth $99/mo','Pro $199/mo'].map((p,i)=><div className="card" key={p}><h3>{p}</h3><p className="muted">{i===0?'Reviews, feedback, links, basic analytics.':i===1?'Live queue, bookings, notifications, availability, analytics.':'Multi-location, permissions, AI summaries, API access.'}</p></div>)}
-      </div>
+    <div className="pricing">
+
+  <div className="card">
+    <h3>Basic $49.99/mo</h3>
+
+    <p className="muted">
+      QR customer page, waitlist management, bookings,
+      reviews, feedback collection, and analytics dashboard.
+    </p>
+  </div>
+
+  <div className="card">
+    <h3>Premium $99.99/mo</h3>
+
+    <p className="muted">
+      Everything in Basic plus advanced analytics,
+      live availability tracking, staff management,
+      custom branding, and priority support.
+    </p>
+  </div>
+
+</div>
     </section>
   </main>
 }
