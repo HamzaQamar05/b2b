@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taplr — Modern Customer Flow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0a0a0a;
+    --paper: #f5f2eb;
+    --accent: #ff4d1c;
+    --accent2: #1a3fff;
+    --mid: #8a8780;
+    --card: #eeeae0;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 48px;
+    background: var(--paper);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+
+  nav ul {
+    display: flex; gap: 36px; list-style: none;
+  }
+  nav ul li a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--mid);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--ink);
+    color: var(--white) !important;
+    padding: 10px 22px;
+    border-radius: 100px;
+    font-weight: 500 !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--accent) !important; color: var(--white) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 48px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -52%);
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(100px, 18vw, 260px);
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(0,0,0,0.07);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--white);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: pulse 1.4s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(40px, 6.5vw, 88px);
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    max-width: 900px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+  }
+
+  .hero-sub {
+    margin-top: 24px;
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: var(--mid);
+    max-width: 500px;
+    line-height: 1.65;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-top: 44px;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--white);
+    padding: 16px 36px;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 24px rgba(255,77,28,0.3);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(255,77,28,0.4);
+  }
+
+  .btn-ghost {
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.2s;
+  }
+  .btn-ghost:hover { gap: 14px; }
+  .btn-ghost span { font-size: 1.1rem; }
+
+  .hero-ticker {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 14px 0;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: marquee 28s linear infinite;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .ticker-inner span {
+    margin: 0 32px;
+    color: var(--accent);
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── LOGOS STRIP ── */
+  .social-proof {
+    padding: 60px 48px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .social-proof p {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-align: center;
+    margin-bottom: 28px;
+  }
+
+  .industries {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .ind-pill {
+    background: var(--card);
+    border: 1px solid rgba(0,0,0,0.08);
+    padding: 10px 20px;
+    border-radius: 100px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .ind-pill:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* ── HOW IT WORKS ── */
+  section {
+    padding: 100px 48px;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::before {
+    content: '';
+    width: 24px; height: 1.5px;
+    background: var(--accent);
+    display: block;
+  }
+
+  .section-heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.5vw, 50px);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    max-width: 600px;
+    margin-bottom: 64px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .step {
+    background: var(--card);
+    padding: 48px 40px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.2s;
+  }
+  .step:hover { background: var(--ink); }
+  .step:hover .step-num,
+  .step:hover .step-title,
+  .step:hover .step-desc { color: var(--paper); }
+  .step:hover .step-icon { background: rgba(255,255,255,0.1); }
+
+  .step-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--mid);
+    margin-bottom: 40px;
+    transition: color 0.2s;
+  }
+
+  .step-icon {
+    width: 56px; height: 56px;
+    background: var(--paper);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 28px;
+    transition: background 0.2s;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.02em;
+    margin-bottom: 14px;
+    transition: color 0.2s;
+  }
+
+  .step-desc {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--mid);
+    transition: color 0.2s;
+  }
+
+  /* ── FEATURES BENTO ── */
+  .features-section {
+    background: var(--ink);
+    padding: 100px 48px;
+  }
+
+  .features-section .section-label { color: var(--accent); }
+  .features-section .section-heading { color: var(--paper); }
+
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto;
+    gap: 12px;
+  }
+
+  .bento-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 40px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .bento-card:hover {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(255,255,255,0.15);
+  }
+
+  .bc-1 { grid-column: span 7; }
+  .bc-2 { grid-column: span 5; }
+  .bc-3 { grid-column: span 4; }
+  .bc-4 { grid-column: span 4; }
+  .bc-5 { grid-column: span 4; }
+  .bc-6 { grid-column: span 6; }
+  .bc-7 { grid-column: span 6; }
+
+  .bento-icon {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .bento-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    margin-bottom: 10px;
+  }
+
+  .bento-desc {
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: rgba(245,242,235,0.5);
+  }
+
+  .bento-big-stat {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(48px, 5vw, 72px);
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    line-height: 1;
+    margin-top: 20px;
+    display: block;
+  }
+
+  .bento-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 16px;
+  }
+
+  /* ── PRICING ── */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .plan {
+    background: var(--card);
+    padding: 48px 40px;
+    position: relative;
+  }
+
+  .plan.featured {
+    background: var(--ink);
+  }
+
+  .plan.featured .plan-name,
+  .plan.featured .plan-price,
+  .plan.featured .plan-desc,
+  .plan.featured .plan-feature { color: var(--paper); }
+
+  .plan.featured .plan-feature::before { background: var(--accent); }
+
+  .plan-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-bottom: 24px;
+  }
+
+  .plan-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mid);
+    margin-bottom: 12px;
+  }
+
+  .plan-price {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 4vw, 52px);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .plan-price sub {
+    font-size: 0.9rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+  .plan-price sup {
+    font-size: 1rem;
+    font-weight: 500;
+    vertical-align: top;
+    margin-top: 10px;
+    display: inline-block;
+    letter-spacing: 0;
+    color: var(--mid);
+  }
+
+  .plan-desc {
+    font-size: 0.85rem;
+    color: var(--mid);
+    line-height: 1.6;
+    margin-bottom: 32px;
+    margin-top: 8px;
+  }
+
+  .plan-divider {
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    margin-bottom: 28px;
+  }
+  .plan.featured .plan-divider { border-color: rgba(255,255,255,0.1); }
+
+  .plan-features { list-style: none; }
+  .plan-feature {
+    font-size: 0.85rem;
+    color: var(--mid);
+    padding: 7px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .plan-feature::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--ink);
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+
+  .plan-cta {
+    display: block;
+    margin-top: 36px;
+    text-align: center;
+    padding: 14px;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .plan-cta-outline {
+    border: 1.5px solid rgba(0,0,0,0.15);
+    color: var(--ink);
+  }
+  .plan-cta-outline:hover {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .plan-cta-solid {
+    background: var(--accent);
+    color: var(--white);
+    box-shadow: 0 4px 20px rgba(255,77,28,0.3);
+  }
+  .plan-cta-solid:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(255,77,28,0.4);
+  }
+
+  /* ── TESTIMONIAL ── */
+  .testimonial-section {
+    background: var(--accent);
+    padding: 100px 48px;
+    text-align: center;
+  }
+
+  .testimonial-quote {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: clamp(24px, 3.5vw, 44px);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    color: var(--white);
+    max-width: 800px;
+    margin: 0 auto 36px;
+  }
+
+  .testimonial-author {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .testimonial-author strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    padding: 120px 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 4.5vw, 60px);
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+  }
+
+  .cta-section h2 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .cta-right p {
+    font-size: 1rem;
+    color: var(--mid);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 420px;
+  }
+
+  .cta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cta-form input {
+    background: var(--card);
+    border: 1.5px solid rgba(0,0,0,0.1);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .cta-form input::placeholder { color: var(--mid); }
+  .cta-form input:focus { border-color: var(--accent); }
+
+  .cta-form button {
+    background: var(--accent);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    padding: 15px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(255,77,28,0.3);
+  }
+  .cta-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(255,77,28,0.4);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(0,0,0,0.08);
+    padding: 40px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    color: var(--mid);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 28px;
+  }
+  .footer-links a {
+    font-size: 0.8rem;
+    color: var(--mid);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--ink); }
+
+  /* ── FLOATING QR DEMO ── */
+  .qr-float {
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-40%);
+    width: 220px;
+    animation: floatUp 6s ease-in-out infinite, fadeUp 0.8s 0.5s ease both;
+    background: var(--white);
+    border-radius: 24px;
+    padding: 28px;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.12), 0 4px 16px rgba(0,0,0,0.06);
+  }
+
+  .qr-float-inner {
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--ink);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(7, 1fr);
+    padding: 10px;
+    gap: 3px;
+    margin-bottom: 16px;
+  }
+
+  .qr-cell {
+    background: var(--ink);
+    border-radius: 2px;
+  }
+  .qr-empty { background: transparent; }
+  .qr-white { background: var(--white); }
+
+  .qr-label {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid);
+  }
+
+  .qr-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .notification-pop {
+    position: absolute;
+    left: -80px;
+    bottom: 20px;
+    background: var(--white);
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    min-width: 170px;
+    animation: floatPop 6s ease-in-out infinite;
+  }
+
+  .notification-pop strong {
+    font-weight: 600;
+    display: block;
+    font-size: 0.8rem;
+    margin-bottom: 2px;
+  }
+
+  .notification-pop .dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 6px;
+  }
+
+  @keyframes floatUp {
+    0%,100% { transform: translateY(-40%); }
+    50% { transform: translateY(-44%); }
+  }
+  @keyframes floatPop {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  /* ── STATS ROW ── */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    border-top: 1px solid rgba(0,0,0,0.08);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .stat-box {
+    padding: 48px 40px;
+    background: var(--card);
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(36px, 4vw, 56px);
+    letter-spacing: -0.04em;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 0.83rem;
+    color: var(--mid);
+    line-height: 1.5;
+  }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    nav ul { display: none; }
+    .hero { padding: 100px 24px 80px; min-height: auto; }
+    .qr-float { display: none; }
+    .hero-bg-text { display: none; }
+    section, .features-section, .testimonial-section { padding: 72px 24px; }
+    .steps { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: 1fr; }
+    .bc-1,.bc-2,.bc-3,.bc-4,.bc-5,.bc-6,.bc-7 { grid-column: span 1; }
+    .pricing-grid { grid-template-columns: 1fr; }
+    .cta-section { grid-template-columns: 1fr; padding: 72px 24px; }
+    .stats-row { grid-template-columns: repeat(2, 1fr); }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .social-proof { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Tapl<span>r</span></a>
+  <ul>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a class="nav-cta" href="#contact">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">TAPLR</div>
+
+  <div class="hero-tag">Now Live — QR &amp; NFC Ready</div>
+
+  <h1>Your business,<br><em>running itself</em><br>one tap at a time.</h1>
+
+  <p class="hero-sub">
+    Taplr gives your customers a seamless scan-to-serve experience while you get a live operations dashboard that actually shows you what's happening on the floor.
+  </p>
+
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Request a Demo</a>
+    <a href="#how" class="btn-ghost">See how it works <span>→</span></a>
+  </div>
+
+  <!-- FLOATING QR VISUAL -->
+  <div class="qr-float">
+    <div class="qr-badge">Scan to join</div>
+
+    <div class="qr-float-inner">
+      <!-- Row 1 -->
+      <div class="qr-white"></div><div class="qr-white"></div><div class="qr-white"></div><div class="qr-white"></div><div class="qr-white"></div><div class="qr-white"></div><div class="qr-white"></div>
+      <!-- Row 2 -->
+      <div class="qr-white"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-white"></div>
+      <!-- Row 3 -->
+      <div class="qr-white"></div><div class="qr-cell"></div><div class="qr-white"></div><div class="qr-cell"></div><div class="qr-white"></div><div class="qr-cell"></div><div class="qr-white"></div>
+      <!-- Row 4 -->
+      <div class="qr-white"></div><div class="qr-cell"></div><div class="qr-white"></div><div class="qr-cell"></div><div class="qr-white"></div><div class="qr-cell"></div><div class="qr-white"></div>
+      <!-- Row 5 -->
+      <div class="qr-white"></div><div class="qr-cell"></div><div class="qr-white"></div><div class="qr-cell"></div><div class="qr-white"></div><div class="qr-cell"></div><div class="qr-white"></div>
+      <!-- Row 6 -->
+      <div class="qr-white"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-white"></div>
+      <!-- Row 7 -->
+      <div class="qr-white"></div><div class="qr-white"></div><div class="qr-white"></div><div class="qr-white"></div><div class="qr-white"></div><div class="qr-white"></div><div class="qr-white"></div>
+    </div>
+
+    <div class="qr-label">Scan or Tap to Start</div>
+
+    <div class="notification-pop">
+      <div class="dot"></div><strong>Table #4 — Ready!</strong>
+      Estimated wait: 0 min
+    </div>
+  </div>
+
+  <div class="hero-ticker">
+    <span class="ticker-inner">
+      Restaurants &nbsp;<span>✦</span>&nbsp; Barbershops &nbsp;<span>✦</span>&nbsp; Auto Shops &nbsp;<span>✦</span>&nbsp; Salons &nbsp;<span>✦</span>&nbsp; Clinics &nbsp;<span>✦</span>&nbsp; Gyms &nbsp;<span>✦</span>&nbsp; Realtors &nbsp;<span>✦</span>&nbsp; Local Businesses &nbsp;<span>✦</span>&nbsp;
+      Restaurants &nbsp;<span>✦</span>&nbsp; Barbershops &nbsp;<span>✦</span>&nbsp; Auto Shops &nbsp;<span>✦</span>&nbsp; Salons &nbsp;<span>✦</span>&nbsp; Clinics &nbsp;<span>✦</span>&nbsp; Gyms &nbsp;<span>✦</span>&nbsp; Realtors &nbsp;<span>✦</span>&nbsp; Local Businesses &nbsp;<span>✦</span>&nbsp;
+    </span>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<div class="social-proof reveal">
+  <p>Built for every kind of local business</p>
+  <div class="industries">
+    <div class="ind-pill">🍽️ Restaurants</div>
+    <div class="ind-pill">✂️ Barbershops</div>
+    <div class="ind-pill">🚗 Auto Shops</div>
+    <div class="ind-pill">💅 Salons &amp; Spas</div>
+    <div class="ind-pill">🏥 Clinics</div>
+    <div class="ind-pill">🏋️ Gyms</div>
+    <div class="ind-pill">🏠 Realtors</div>
+    <div class="ind-pill">+ Any Service Business</div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-box reveal">
+    <div class="stat-num">3×</div>
+    <div class="stat-label">more Google reviews on average after 30 days</div>
+  </div>
+  <div class="stat-box reveal" style="transition-delay:0.1s">
+    <div class="stat-num">40%</div>
+    <div class="stat-label">reduction in front-desk enquiries</div>
+  </div>
+  <div class="stat-box reveal" style="transition-delay:0.2s">
+    <div class="stat-num">0</div>
+    <div class="stat-label">app downloads required for customers</div>
+  </div>
+  <div class="stat-box reveal" style="transition-delay:0.3s">
+    <div class="stat-num">5 min</div>
+    <div class="stat-label">average setup time per location</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">How It Works</div>
+  <h2 class="section-heading reveal">Three steps. Zero friction.</h2>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">📲</div>
+      <div class="step-title">Customer Scans or Taps</div>
+      <p class="step-desc">A customer scans your QR code or taps your NFC card. No app download, no account creation — they're instantly on your branded page.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:0.1s">
+      <div class="step-num">02</div>
+      <div class="step-icon">⚡</div>
+      <div class="step-title">They Join, Book, or Review</div>
+      <p class="step-desc">They join your waitlist, book an appointment, leave a Google review, view your menu, or access a promotion — all in one place.</p>
+    </div>
+    <div class="step reveal" style="transition-delay:0.2s">
+      <div class="step-num">03</div>
+      <div class="step-icon">📊</div>
+      <div class="step-title">You See Everything Live</div>
+      <p class="step-desc">Your dashboard updates in real time. Track queue status, availability, reviews, bookings, and analytics — all from one screen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BENTO -->
+<section class="features-section" id="features">
+  <div class="section-label">Platform Features</div>
+  <h2 class="section-heading reveal">Everything your floor needs.<br>Nothing it doesn't.</h2>
+
+  <div class="bento">
+    <div class="bento-card bc-1 reveal">
+      <div class="bento-tag">Live</div>
+      <span class="bento-icon">🧾</span>
+      <div class="bento-title">Real-Time Queue Management</div>
+      <p class="bento-desc">See every customer in your queue, their wait time, and their status. Move them through stages with one tap. No clipboards. No shouting names.</p>
+      <span class="bento-big-stat">0 paper</span>
+    </div>
+
+    <div class="bento-card bc-2 reveal" style="transition-delay:0.1s">
+      <span class="bento-icon">📅</span>
+      <div class="bento-title">Bookings & Appointments</div>
+      <p class="bento-desc">Let customers self-book based on your live availability. Confirmations sent automatically. Your calendar fills itself.</p>
+    </div>
+
+    <div class="bento-card bc-3 reveal" style="transition-delay:0.05s">
+      <span class="bento-icon">⭐</span>
+      <div class="bento-title">Review Boost System</div>
+      <p class="bento-desc">Prompt happy customers to leave Google reviews at the exact right moment. Unhappy feedback stays private.</p>
+    </div>
+
+    <div class="bento-card bc-4 reveal" style="transition-delay:0.1s">
+      <span class="bento-icon">📍</span>
+      <div class="bento-title">Availability Tracking</div>
+      <p class="bento-desc">Tables, chairs, bays, rooms — see what's open, what's occupied, and what's nearly done.</p>
+    </div>
+
+    <div class="bento-card bc-5 reveal" style="transition-delay:0.15s">
+      <span class="bento-icon">🔔</span>
+      <div class="bento-title">SMS Notifications</div>
+      <p class="bento-desc">Customers get alerted when it's their turn, their table is ready, or their appointment is coming up.</p>
+    </div>
+
+    <div class="bento-card bc-6 reveal" style="transition-delay:0.1s">
+      <span class="bento-icon">📈</span>
+      <div class="bento-title">Operational Analytics</div>
+      <p class="bento-desc">See your busiest hours, average wait times, queue completion rates, scan activity, and customer traffic trends — all in one clean dashboard.</p>
+    </div>
+
+    <div class="bento-card bc-7 reveal" style="transition-delay:0.15s">
+      <span class="bento-icon">💬</span>
+      <div class="bento-title">Private Feedback Collection</div>
+      <p class="bento-desc">Let customers tell you what's really going on — without it hitting your public review page. Catch problems before they become one-star reviews.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="testimonial-section">
+  <p class="testimonial-quote reveal">"We used to lose people because the wait felt invisible. Now customers know exactly where they are, and our Google reviews have tripled."</p>
+  <p class="testimonial-author reveal">— <strong>Business Owner</strong>, Local Restaurant</p>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" style="background: var(--paper);">
+  <div class="section-label">Pricing</div>
+  <h2 class="section-heading reveal">Simple, transparent pricing.<br>No contracts.</h2>
+
+  <div class="pricing-grid">
+    <div class="plan reveal">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><sub>$</sub>39<sup>/mo</sup></div>
+      <p class="plan-desc">For small businesses ready to go digital.</p>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li class="plan-feature">1 location &amp; QR/NFC landing page</li>
+        <li class="plan-feature">Review collection system</li>
+        <li class="plan-feature">Private feedback collection</li>
+        <li class="plan-feature">Menu / service links</li>
+        <li class="plan-feature">Basic analytics dashboard</li>
+        <li class="plan-feature">2 staff accounts</li>
+        <li class="plan-feature">Email support</li>
+      </ul>
+      <a href="#contact" class="plan-cta plan-cta-outline">Get Started</a>
+    </div>
+
+    <div class="plan featured reveal" style="transition-delay:0.1s">
+      <div class="plan-badge">Most Popular</div>
+      <div class="plan-name">Growth</div>
+      <div class="plan-price"><sub>$</sub>99<sup>/mo</sup></div>
+      <p class="plan-desc">For growing businesses managing real customer flow.</p>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li class="plan-feature" style="color:rgba(245,242,235,0.6)">Everything in Starter</li>
+        <li class="plan-feature" style="color:rgba(245,242,235,0.6)">Live waitlist &amp; queue management</li>
+        <li class="plan-feature" style="color:rgba(245,242,235,0.6)">Appointment &amp; booking system</li>
+        <li class="plan-feature" style="color:rgba(245,242,235,0.6)">Availability tracking</li>
+        <li class="plan-feature" style="color:rgba(245,242,235,0.6)">Queue &amp; booking notifications</li>
+        <li class="plan-feature" style="color:rgba(245,242,235,0.6)">Advanced analytics</li>
+        <li class="plan-feature" style="color:rgba(245,242,235,0.6)">Multiple QR/NFC points</li>
+        <li class="plan-feature" style="color:rgba(245,242,235,0.6)">10 staff accounts</li>
+        <li class="plan-feature" style="color:rgba(245,242,235,0.6)">Priority support</li>
+      </ul>
+      <a href="#contact" class="plan-cta plan-cta-solid">Get Started</a>
+    </div>
+
+    <div class="plan reveal" style="transition-delay:0.2s">
+      <div class="plan-name">Pro</div>
+      <div class="plan-price"><sub>$</sub>199<sup>/mo</sup></div>
+      <p class="plan-desc">For multi-location businesses and high-volume operations.</p>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li class="plan-feature">Everything in Growth</li>
+        <li class="plan-feature">Multi-location dashboard</li>
+        <li class="plan-feature">Centralized analytics</li>
+        <li class="plan-feature">Staff permission management</li>
+        <li class="plan-feature">Loyalty &amp; rewards support</li>
+        <li class="plan-feature">AI feedback summaries</li>
+        <li class="plan-feature">Branded landing pages</li>
+        <li class="plan-feature">API access</li>
+        <li class="plan-feature">Unlimited staff accounts</li>
+      </ul>
+      <a href="#contact" class="plan-cta plan-cta-outline">Get Started</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-left reveal">
+    <h2>Ready to modernize<br><em>your business?</em></h2>
+  </div>
+  <div class="cta-right reveal" style="transition-delay:0.15s">
+    <p>Drop your details and we'll set up a personalized demo for your business — takes less than 15 minutes.</p>
+    <div class="cta-form">
+      <input type="text" placeholder="Your name">
+      <input type="text" placeholder="Business name &amp; type">
+      <input type="email" placeholder="Email address">
+      <input type="tel" placeholder="Phone number (optional)">
+      <button type="button">Request My Free Demo →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a class="logo" href="#">Tapl<span>r</span></a>
+  <p>© 2025 Taplr. Built for local businesses.</p>
+  <div class="footer-links">
+    <a href="#how">How It Works</a>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Smooth hover on step cards
+  document.querySelectorAll('.step').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.querySelectorAll('.step-desc').forEach(el => el.style.color = 'rgba(245,242,235,0.65)');
+    });
+    card.addEventListener('mouseleave', () => {
+      card.querySelectorAll('.step-desc').forEach(el => el.style.color = '');
+    });
+  });
+</script>
+
+</body>
+</html>
